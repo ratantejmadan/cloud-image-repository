@@ -199,6 +199,11 @@ def get_from_aws(object_key):
 @app.route('/delete_image/<object_key>')
 @login_required
 def delete_img(object_key):
+    # Only the owner of an image may delete it
+    if object_key not in [i[0] for i in (current_user.images or [])]:
+        flash("You can only delete your own images.")
+        return redirect(url_for("dashboard"))
+
     connection = boto3.client("s3", aws_access_key_id=access_key,
                               aws_secret_access_key=secret)
     try:

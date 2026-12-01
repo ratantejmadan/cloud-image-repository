@@ -1,0 +1,14 @@
+# Secrets: copy config.example.py to config.py and fill it in
+config.py
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
